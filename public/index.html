@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Document editor</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css">
+<style>
+body{margin:0;font:15px system-ui,sans-serif;background:#e8ecef;color:#182430;display:flex;flex-wrap:wrap;min-height:100vh}
+aside{flex:1 1 220px;padding:16px;box-sizing:border-box;background:#17364a;color:#fff}
+main{flex:999 1 340px;min-width:0;padding:16px}
+button,select,input{font:inherit;padding:7px 10px;border:1px solid #9aabb8;border-radius:4px;background:#fff;color:#182430;max-width:100%;box-sizing:border-box}
+#list button{display:block;width:100%;text-align:left;margin:4px 0}
+#title{width:100%;font-size:20px}
+.ql-toolbar,#editor{background:#fff}#editor{min-height:60vh;font-size:16px}
+</style>
+<aside>
+<label>User <select id="user"><option>ana<option>bruno<option>carla</select></label>
+<p><button id="new">New document</button></p>
+<p><label>Import .txt, .md or .docx (up to 1 MB)<br><input id="file" type="file" accept=".txt,.md,.docx"></label></p>
+<div id="list"></div>
+</aside>
+<main>
+<p id="status" role="status">Create or open a document.</p>
+<div id="doc" hidden>
+<input id="title" maxlength="120" aria-label="Document title">
+<p id="share"><select id="who" aria-label="Share with"></select> <button id="give">Share</button> <span id="with"></span></p>
+<div id="editor"></div>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script src="app.js"></script>
